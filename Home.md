@@ -12,3 +12,16 @@
 4. 로컬에서 커밋을 했다면 git push origin master를 통해 master브랜치에 push 할 수 있음.
 
 ⚽️ 해당과정에서 터미널에서 진행하다보니 다시 git 인증을 요구했다.github의 developer settings에서 Personal access tokens- Tokens(classic) - Generate new token (classic)로 발급받아 진행하면 된다.
+
+## step1
+3월 31일에 한 일은 아래와 같습니다.
+* controller만들어서 요청 받아보기
+HelloController.java 파일을 만들어서 요청을 받는 엔드포인트 생성. @Controller로 등록하고 @GetMapping("/hello")로 요청 받으면 문자열 출력해줌.
+1. @Controller : 요청을 처리는 컨트롤러임을 알리고 bean 등록을 한다. 각 엔드포인트의 리턴값에 해당하는 view를 찾아서 반환한다.
+2. @ResponseBody : return 값 그대로를 응답으로 보냄
+
+
+## step2
+3월 31일에 한 일은 아래와 같습니다.
+* html을 반환하는 엔드포인 /hello-view 만들기.
+HelloController에 hello_view() 메소드의 반환으로 "hello"를 줌. 그럼 template/hello.html을 찾아서 반환해줌.
