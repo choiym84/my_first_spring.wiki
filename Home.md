@@ -1,0 +1,14 @@
+# My first spring 프로젝트를 하면서 시도해보게 된 것들을 기록해두는 곳입니다.
+
+## step0
+3월 31일에 한 일은 아래와 같습니다.
+* spring initializer에서 스프링 프로젝트 생성.
+* github 레파지토리와 프로젝트 연결.
+
+### 인텔리제이에서 git 연결과정
+1. settings에서 github 계정 추가.
+2. 상단 메뉴 VCS - Enable Version Control Integration - git 선택
+3. github에서 my_first_spring 레파지토리 생성 - git remote add origin "~"으로 내 로컬 레파지토리와 깃허브 레파지토리 연결.
+4. 로컬에서 커밋을 했다면 git push origin master를 통해 master브랜치에 push 할 수 있음.
+
+⚽️ 해당과정에서 터미널에서 진행하다보니 다시 git 인증을 요구했다.github의 developer settings에서 Personal access tokens- Tokens(classic) - Generate new token (classic)로 발급받아 진행하면 된다.
