@@ -1,7 +1,7 @@
 # My first spring 프로젝트를 하면서 시도해보게 된 것들을 기록해두는 곳입니다.
 
 ## step0
-3월 31일에 한 일은 아래와 같습니다.
+
 * spring initializer에서 스프링 프로젝트 생성.
 * github 레파지토리와 프로젝트 연결.
 
@@ -14,7 +14,7 @@
 ⚽️ 해당과정에서 터미널에서 진행하다보니 다시 git 인증을 요구했다.github의 developer settings에서 Personal access tokens- Tokens(classic) - Generate new token (classic)로 발급받아 진행하면 된다.
 
 ## step1
-3월 31일에 한 일은 아래와 같습니다.
+
 * controller만들어서 요청 받아보기
 HelloController.java 파일을 만들어서 요청을 받는 엔드포인트 생성. @Controller로 등록하고 @GetMapping("/hello")로 요청 받으면 문자열 출력해줌.
 1. @Controller : 요청을 처리는 컨트롤러임을 알리고 bean 등록을 한다. 각 엔드포인트의 리턴값에 해당하는 view를 찾아서 반환한다.
@@ -22,6 +22,16 @@ HelloController.java 파일을 만들어서 요청을 받는 엔드포인트 생
 
 
 ## step2
-3월 31일에 한 일은 아래와 같습니다.
+
 * html을 반환하는 엔드포인 /hello-view 만들기.
 HelloController에 hello_view() 메소드의 반환으로 "hello"를 줌. 그럼 template/hello.html을 찾아서 반환해줌.
+
+## step3
+
+* 요청 파라미터를 받아서 처리하기.
+/hello-mvc로 요청이 들어온다.
+
+1. @RequestParam()으로 url에 있는 쿼리파라미터의 값을 가져올 수 있다. value를 통해서 키 이름으로 가져오거나 변수명을 동일하게 맞춰서 그냥 가져올 수도 있다.(심지어 int, Spring같은 기본타입이면 @RequestParam 자체를 생략할 수도 있다.)
+2. Model을 파라마터로 받는다. 요청이 들어오면 스프링에서 model을 만들어준다. model.addArrtibute를 통해서 값을 넣을 수 있다.
+3. view에서 타임리프 탬플릿을 통해 Model에 있는 변수를 꺼내와서 화면에 출력해줄 수 있다. th:text로 가능.
+
