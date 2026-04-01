@@ -41,3 +41,7 @@ HelloController에 hello_view() 메소드의 반환으로 "hello"를 줌. 그럼
 1. /form 을 통해서 form.html을 반환한다. 여기서 /hello-mvc로 get방식으로 form제출할 수 있다.
 2. 그럼 step3의 방식과 마찬가지로 화면에 쿼리파라미터로 받은 값을 출력할 수 있다.
 
+## step5
+* 컨트롤러에서 service계층을 분리하기
+1. service/HelloService.java에 서비스계층을 분리한다. @Service를 붙여서 스프링에 알린다. 그럼 bean으로 등록된다.
+2. controller 필드에 service를 만들고 생성자 주입으로 받아오도록 한다. 그럼 spring에서 보고 알아서 service를 찾아서 넣어준다.
