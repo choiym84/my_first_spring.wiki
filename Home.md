@@ -45,3 +45,11 @@ HelloController에 hello_view() 메소드의 반환으로 "hello"를 줌. 그럼
 * 컨트롤러에서 service계층을 분리하기
 1. service/HelloService.java에 서비스계층을 분리한다. @Service를 붙여서 스프링에 알린다. 그럼 bean으로 등록된다.
 2. controller 필드에 service를 만들고 생성자 주입으로 받아오도록 한다. 그럼 spring에서 보고 알아서 service를 찾아서 넣어준다.
+
+## step6
+* Member 도메인 만들기
+* Memory로 돌아가는 MemoryMemberRepository만들기.
+
+1. 회원이라는 것을 나타낼 객체가 필요하다. 그것이 Member.java 객체이다. 필드로는 현재는 id와 name만 만든다. 변경을 막기 위해 getter/setter를 생성하여 필드에 접근할 수 있도록 함.(아직 완전한 캡슐화는 아님)
+2. MemoryMemberRepository에서 HashMap<Long,Member>로 멤버객체를 저장한다.
+3. save(), findAll(), findByname() 의 함수를 구현한다.
