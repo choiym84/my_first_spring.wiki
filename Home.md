@@ -35,3 +35,9 @@ HelloController에 hello_view() 메소드의 반환으로 "hello"를 줌. 그럼
 2. Model을 파라마터로 받는다. 요청이 들어오면 스프링에서 model을 만들어준다. model.addArrtibute를 통해서 값을 넣을 수 있다.
 3. view에서 타임리프 탬플릿을 통해 Model에 있는 변수를 꺼내와서 화면에 출력해줄 수 있다. th:text로 가능.
 
+## step4
+* html에서 form 제출 하고 그것을 그대로 hello-mvc로 받는다.
+
+1. /form 을 통해서 form.html을 반환한다. 여기서 /hello-mvc로 get방식으로 form제출할 수 있다.
+2. 그럼 step3의 방식과 마찬가지로 화면에 쿼리파라미터로 받은 값을 출력할 수 있다.
+
