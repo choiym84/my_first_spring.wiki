@@ -57,6 +57,7 @@ HelloController에 hello_view() 메소드의 반환으로 "hello"를 줌. 그럼
 ## step7
 * memberService 만들기, join() 기능과 findMember() 기능 구현.
 
+생성자 주입으로 MemberService에 MemoryMemberRepository를 넣었다.
 1. join()에선 같은 이름을 가진 멤버가 들어오면 가입에 실패하는 로직을 구현한다.
 2. findMember()는 저장된 모든 멤버를 List<Member> 형식으로 반환한다.
 => repository계층에선 데이터 저장/조회 역할을 하고 service계층에선 가입 규칙을 정의 하고 있다.
