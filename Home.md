@@ -61,3 +61,17 @@ HelloController에 hello_view() 메소드의 반환으로 "hello"를 줌. 그럼
 1. join()에선 같은 이름을 가진 멤버가 들어오면 가입에 실패하는 로직을 구현한다.
 2. findMember()는 저장된 모든 멤버를 List<Member> 형식으로 반환한다.
 => repository계층에선 데이터 저장/조회 역할을 하고 service계층에선 가입 규칙을 정의 하고 있다.
+
+## step8
+* memberService 테스트 코드 작성하기.
+
+join()이 잘 되는지, join()할 때 같은 이름으로 시도하면 잘 막히는지, findMembers()하면 전부다 찾아 오는 지 확인하는 테스트 코드 작성. 아래 라이브러리의 assert를 통해 검증
+
+  1. assertEquals(expected, actual) 기대한 값과 실제 값이 같은지 assertEquals(2, members.size()); assertEquals("kim", found.getName());
+  2. assertNotNull(value) null이 아닌지 assertNotNull(found);
+  3. assertNull(value) null인지 assertNull(found);
+  4. assertTrue(condition) 조건이 참인지, assertTrue(members.size() > 0);
+  5. assertSame(expected, actual) 같은 객체인지
+  6. assertThrows(Exception.class, () -> ...) 예외가 발생하는지
+
+
