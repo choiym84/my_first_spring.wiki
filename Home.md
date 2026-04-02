@@ -53,3 +53,10 @@ HelloController에 hello_view() 메소드의 반환으로 "hello"를 줌. 그럼
 1. 회원이라는 것을 나타낼 객체가 필요하다. 그것이 Member.java 객체이다. 필드로는 현재는 id와 name만 만든다. 변경을 막기 위해 getter/setter를 생성하여 필드에 접근할 수 있도록 함.(아직 완전한 캡슐화는 아님)
 2. MemoryMemberRepository에서 HashMap<Long,Member>로 멤버객체를 저장한다.
 3. save(), findAll(), findByname() 의 함수를 구현한다.
+
+## step7
+* memberService 만들기, join() 기능과 findMember() 기능 구현.
+
+1. join()에선 같은 이름을 가진 멤버가 들어오면 가입에 실패하는 로직을 구현한다.
+2. findMember()는 저장된 모든 멤버를 List<Member> 형식으로 반환한다.
+=> Service계층에선 데이터를 넘겨줘야 한다.(?)
