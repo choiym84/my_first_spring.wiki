@@ -74,4 +74,24 @@ join()이 잘 되는지, join()할 때 같은 이름으로 시도하면 잘 막�
   5. assertSame(expected, actual) 같은 객체인지
   6. assertThrows(Exception.class, () -> ...) 예외가 발생하는지
 
+## step9
+* 지금까지 만든 서비스, 레파지토리 계층을 Controller와 연결해서 Member등록 및 조회 기능 만들기.
 
+같은 주소로 Post, Get 방식의 엔드포인트를 만든다.
+Get을 하면 Form.html을 반환하고 Form.html에서 Post 방식으로 form 제출을 하면 들어와서 join()을 진행한다.
+Post /member/new 에서 곧바로 html으로 반환하면 브라우저에서 새로고침할 시 똑같은 Post요청이 들어오게 된다.(같은 멤버가 또 계속 생성되는 문제가 생길 수 있다.)
+PRG(Post-Redirect-Get)패턴을 통해서 해결할 수 있다.
+
+### PRG란
+Post-Redirect-Get의 순서대로 하는 것이다.
+* 기존 방식
+1. Post /member/new로 보낸다.
+2. 객체를 생성해서 메모리에 저장한다.
+3. html 파일 반환.
+4. 근데 그 상태에서 새로고침을 하면 Post /member/new를 다시 실행하게 된다. 새로고침은 가장 마지막 동작으로 다시 하는 것이다. (Post는 멱등성을 가지지 않음)
+5. 새로고침 할 때마다. 동일한 값을 가진 객체가 중복되어 생성된다.
+
+* PRG 패턴
+1. Post /member/new로 보낸다.
+2. "redirect:/member/members"를 반환한다. 이 작업이 리다이렉트인데 서버에서 브라우저에게 다른 요청을 보내도록 안내하는 것이다.
+3. 위와 같이 하면 브라우저는 GET /member/members를 보내게 된다. 이 상태로 새로고침을 하면 마지막 요청인 get요청을 하므로 기존방식에서 생기던 문제를 해결할 수 있다.
