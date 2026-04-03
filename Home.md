@@ -82,6 +82,13 @@ Get을 하면 Form.html을 반환하고 Form.html에서 Post 방식으로 form �
 Post /member/new 에서 곧바로 html으로 반환하면 브라우저에서 새로고침할 시 똑같은 Post요청이 들어오게 된다.(같은 멤버가 또 계속 생성되는 문제가 생길 수 있다.)
 PRG(Post-Redirect-Get)패턴을 통해서 해결할 수 있다.
 
+POST방식은 Request body에 정보를 넣어서 전달한다. key-value형태로 전달한다. controller에서 받아 볼 수 있는 방법이 몇가지 있다.
+1. @RequestBody : body에 실려온 json 데이터를 자바 객체로 만들어준다. 객체가 없다면 Map을 통해 key-value형태로 받을 수 있다.
+2. @RequestParam("key") : x-www-form-urlencoded 형식으로 들어오면 key이름과 변수명이 같거나 "key"의 값과 폼의 key가 같다면 그 value를 가져온다. 혹은 저 쌍을 Map으로 받을 수도 있다. 
+3. DTO와 같은 폼객체를 쓰는 것도 방법이다. 요청 파라미터의 키를 보고 객체에서 같은 이름을 가진 setter/getter가 있다면 스프링에서 알아서 값은 채운 객체를 만들어준다. 즉 다음과 같은 3가지가 맞아야 한다. i) form input의 name 속성. ii) 객체 필드 이름. iii) setter 이름. 이걸 만족하면 Spring에서 자동으로 **바인딩**을 해준다. 사실 이 방식은 @ModelAttribute를 생략한 형태가 되는 것이다.
+
+
+
 ### PRG란
 Post-Redirect-Get의 순서대로 하는 것이다.
 * 기존 방식
