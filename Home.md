@@ -125,3 +125,18 @@ controller 계층에서 예외를 처리해줘야 한다. try-catch문으로 할
 1. 예외가 발생했을 때 form.html을 바로 가져오도록 되어 있다. 그럼 model에 들어온 name을 넣어서 view에서 꺼내서 쓰면 된다.
 2. 그렇게 했는데 form.getName()을 해서 name만 넣는 것보다. MemberForm자체를 넘겨서 view에서 타임리프로 꺼내서 쓰는 것으로 했다.
 
+## step 13
+* 패키지 정리. Controller따로 모아두는 controller패키지 생성.
+* Get /member/new에서 문제가 있었음.
+
+1. step 12에서 중복된 이름이 들어오면 그대로 form 칸에 이름을 남겨 놓는 로직을 썼었음. 그 과정에서 Model에 Memberform객체를 넣어서 html에서 값을 넣어주도록 되어 있음.
+2. 현재 Get /member/new를 하면 html의 타임리프가 객체를 꺼낼만한 Model도 없고 객체도 없었음.
+3. Get 방식 메소드에서도 Model에 빈 객체를 생성하여 넘겨줘서 바인딩이 되도록 해서 문제를 해결함.
+
+### 하지만 몇 가지 의문이 있음.
+1. 매 Get요청마다 쓰이지 않는 MemberForm 인스턴스가 생성되는데 성능이나 리소스에 문제는 없을까?<br>
+ * 매우 가벼운 객체를 만드는 것이라 거의 부담이 없음. 오히려 뷰가 깨지는 것이 문제임. 응답이 끝나고 나면 GC에 의해 버려짐.
+
+2. get방식에서 넘겨주는 객체를 그대로 가져와서 post에서 쓰는 것은 불가능한가? 가능하더라도 효율적인가?<br>
+ * REST API는 stateless인데 get방식에서의 객체를 서버가 가지고 있다가 post에서 받아서 작업을 하는 것은 stateless가 아니게 됨.
+
