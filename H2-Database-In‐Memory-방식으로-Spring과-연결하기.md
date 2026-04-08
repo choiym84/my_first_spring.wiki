@@ -31,10 +31,9 @@ h2database의 드라이버와 UI를 위한 콘솔을 가져온다. 하지만 이
 6. `spring.jpa.database-platform=org.hibernate.dialect.H2Dialect`<br>
 7. `spring.jpa.hibernate.ddl-auto=create-drop`<br>
 
-1번은 h2-console UI를 띄어주는 설정이다.
-2번은 db를 연결할 주소인데 jdbc로 연결하고 h2 데이터베이스를 쓰고 메모리에 testdb라는 db를 쓰겠다는 것이다.뒤에 DB_CLOSE_DELAY=-1 앱이 있는동안은 db가 유지된다는 뜻.
-3번은 h2 데이터베이스의 드라이버를 쓰겠다는 것이다.
-4번,5번은 그냥 기본 설정이다.
-6번은 JPA 구현체인 Hibernate에서 H2를 쓰고 있다는 것을 알려주는 것인데 JPA는 db를 객체를 다루게 해주는 규격인데 sql문법은 RDB마다 다르므로 알려줘야 맞게 쓸 수 있다.
-7번은 자동으로 테이블 생성/삭제를 하는 것이다.
-
+1번은 h2-console UI를 띄어주는 설정이다.<br>
+2번은 db를 연결할 주소인데 jdbc로 연결하고 h2 데이터베이스를 쓰고 메모리에 testdb라는 db를 쓰겠다는 것이다.뒤에 DB_CLOSE_DELAY=-1 앱이 있는동안은 db가 유지된다는 뜻.<br>
+3번은 h2 데이터베이스의 드라이버를 쓰겠다는 것이다.<br>
+4번,5번은 그냥 기본 설정이다.<br>
+6번은 JPA 구현체인 Hibernate에서 H2를 쓰고 있다는 것을 알려주는 것인데 JPA는 db를 객체를 다루게 해주는 규격인데 sql문법은 RDB마다 다르므로 알려줘야 맞게 쓸 수 있다.<br>
+7번은 자동으로 테이블 생성/삭제를 하는 것이다.<br>
